@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Of Cambridge</title>
+    <link rel="stylesheet" href="style.css">    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    <style>
+        .error {
+            color: red;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body id="stbody">
+    <!--Home-->
+
+    <section class="headerIntake">
+        <nav>
+            <a href="Home.html"><img src="cambridge_university2.svg"></a>
+            <div class="nav-links" id="navLinks">
+                <i class="fa fa-times" onclick="hidemenu()"></i>
+                <ul>
+                    <li><a href="Home.html">Home</a></li>
+                    <li><a href="Student Registration.html">Student Registration</a></li>
+                    <li><a href="Intake Registration.html">Intake Registration</a></li>
+                    <li><a href="User Registration.html">User Registration</a></li>
+                    <li><a href="Result.html">Results</a></li>
+                </ul>
+            </div>
+            <i class="fa fa-bars" onclick="showMenu()"></i>
+        </nav>
+
+        <div class="text-box">
+            <h1>University Of Cambridge</h1>
+            <p>Click the button to add ur new intake.</p>
+               <a href="#intake" class="hero-btn">View Intake Details</a>
+        </div>
+    </section>
+    <br><br>
+    
+        <br><br>
+    </section>
+    <section id="studentform" class="studentregistration">
+        <header>Adding New Intake</header>
+        <form class="form" onsubmit="return validateIntakeForm()">
+            <div class="input-box">
+                <label>Intake Name</label>
+                <input type="text" placeholder="Enter Intake Name" name="intakeName" required maxlength="50">
+                <span class="error" name="intakeNameError"></span>
+            </div>
+    
+            <div class="column">
+                <div class="input-box">
+                    <label>Start Date</label>
+                    <input type="text" placeholder="DD/MM/YYYY" name="startDate" required maxlength="10">
+                    <span class="error" name="startDateError"></span>
+                </div>
+    
+                <div class="input-box">
+                    <label>End Date</label>
+                    <input type="text" placeholder="DD/MM/YYYY" name="endDate" required maxlength="10">
+                    <span class="error" name="endDateError"></span>
+                </div>
+            </div>
+    
+            <br><button type="submit" class="hero-btn1">Submit</button>
+        </form>
+    </section>
+    <br><br>
+    <section id="intakeTable">
+        <main class="table">
+            <section class="tableheader">
+                <h1 style="color: #000;">Registered Intake</h1>
+            </section>
+            <section class="tablebody">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Intake Name</th>
+                            <th>Start Date</th>
+                            <th>End Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="intakeData"></tbody>
+                </table>
+            </section>
+        </main>
+    </section>
+    <br>
+    <section class="footer">
+        <h4 style="color: #fff;">About Us</h4>
+        <p style="color: #fff;">Cambridge University is a world-leading institution known for academic excellence, innovative research, and a rich history.<br>
+           It fosters intellectual growth and offers diverse programs that prepare students for global success.</p>
+
+           <div class="icons">
+            <i class="fa fa-facebook"></i>
+            <i class="fa fa-twitter"></i>
+            <i class="fa fa-instagram"></i>
+           </div>
+           <p style="color: #fff;">Copyright @ SBIT Very Strong Student YunZhong</p>
+    </section>
+
+    <script>
+        var navLinks = document.getElementById("navLinks");
+        function showMenu() {
+            navLinks.style.right = "0";
+        }
+    
+        function hidemenu() {
+            navLinks.style.right = "-200px";
+        }
+
+        let intakes = []; // Array to store intake details
+
+    function validateIntakeForm() {
+        let isValid = true;
+
+        // Get inputs and errors using getElementsByName
+        const intakeName = document.getElementsByName("intakeName")[0].value.trim();
+        const startDate = document.getElementsByName("startDate")[0].value.trim();
+        const endDate = document.getElementsByName("endDate")[0].value.trim();
+
+        const intakeNameError = document.getElementsByName("intakeNameError")[0];
+        const startDateError = document.getElementsByName("startDateError")[0];
+        const endDateError = document.getElementsByName("endDateError")[0];
+
+        // Validate Intake Name
+        if (!intakeName) {
+            intakeNameError.textContent = "Intake name is required.";
+            isValid = false;
+        } else {
+            intakeNameError.textContent = "";
+        }
+
+        // Validate Start Date
+        if (!/^(0[1-9]|[12][0-9]|3[01])\/(0[1-9]|1[0-2])\/\d{4}$/.test(startDate)) {
+            startDateError.textContent = "Start date must be in DD/MM/YYYY format.";
+            isValid = false;
+        } else {
+            startDateError.textContent = "";
+        }
+
+        // Validate End Date
+        if (!/^(0[1-9]|[12][0-9]|3[01])\/(0[1-9]|1[0-2])\/\d{4}$/.test(endDate)) {
+            endDateError.textContent = "End date must be in DD/MM/YYYY format.";
+            isValid = false;
+        } else {
+            endDateError.textContent = "";
+        }
+
+        // Check logical order of dates
+        if (startDate && endDate && isValid) {
+            const start = parseDate(startDate);
+            const end = parseDate(endDate);
+
+            if (start >= end) {
+                endDateError.textContent = "End date must be later than start date.";
+                isValid = false;
+            } else {
+                endDateError.textContent = "";
+            }
+        }
+
+        // If all validations pass, add intake to array and update table
+        if (isValid) {
+            addIntake(intakeName, startDate, endDate);
+        }
+
+        return false; // Prevent form submission for testing
+    }
+
+    function parseDate(dateString) {
+        const [day, month, year] = dateString.split("/").map(Number);
+        return new Date(year, month - 1, day);
+    }
+
+    function addIntake(name, startDate, endDate) {
+        const intake = { name, startDate, endDate };
+        intakes.push(intake);
+        updateIntakeTable();
+    }
+
+    function updateIntakeTable() {
+    const tableBody = document.getElementById("intakeData");
+    tableBody.innerHTML = "";
+
+    intakes.forEach((intake) => {
+        const row = document.createElement("tr");
+
+        // Add cells with data-label attributes for responsive design
+        Object.keys(intake).forEach((key, index) => {
+            const cell = document.createElement("td");
+            const headers = ["Intake Name", "Start Date", "End Date"];
+            cell.setAttribute("data-label", headers[index]);
+            cell.textContent = intake[key];
+            row.appendChild(cell);
+        });
+
+        tableBody.appendChild(row);
+    });
+}
+    </script>
+</body>
+</html>

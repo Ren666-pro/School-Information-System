@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Of Cambridge</title>
+    <link rel="stylesheet" href="style.css">    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body id="stbody">
+    <!--Home-->
+
+    <section class="headeruser">
+        <nav>
+            <a href="Home.html"><img src="cambridge_university2.svg"></a>
+            <div class="nav-links" id="navLinks">
+                <i class="fa fa-times" onclick="hidemenu()"></i>
+                <ul>
+                    <li><a href="Home.html">Home</a></li>
+                    <li><a href="Student Registration.html">Student Registration</a></li>
+                    <li><a href="Intake Registration.html">Intake Registration</a></li>
+                    <li><a href="User Registration.html">User Registration</a></li>
+                    <li><a href="Result.html">Results</a></li>
+                </ul>
+            </div>
+            <i class="fa fa-bars" onclick="showMenu()"></i>
+        </nav>
+
+        <div class="text-box">
+            <h1>University Of Cambridge</h1>
+            <p>Click the button below to register to be our user.</p>
+               <a href="#userform" class="hero-btn">Register Now</a>
+        </div>
+    </section>
+    <br><br>
+    <section id="userform" class="studentregistration">
+        <header>User Details</header>
+        <form class="form" onsubmit="return validateUserForm()">
+            <div class="input-box">
+                <label>Student/Staff Name</label>
+                <input type="text" placeholder="Student/Staff Name" name="userName" required maxlength="30">
+                <span class="error" name="userNameError"></span>
+            </div>
+    
+            <div class="input-box">
+                <label>Student/Staff ID</label>
+                <input type="text" placeholder="Student/Staff ID" name="userId" required maxlength="30">
+            </div>
+    
+            <div class="column">
+                <div class="input-box">
+                    <label>Contact Number</label>
+                    <input type="text" placeholder="Contact number" name="contactNumber" required maxlength="30">
+                </div>
+    
+                <div class="input-box">
+                    <label>Email Address</label>
+                    <input type="email" placeholder="Email Address" name="emailAddress" required maxlength="70">
+                </div>
+            </div>
+    
+            <div class="gender-box">
+                <h3>Gender</h3>
+                <div class="gender-option">
+                    <div class="gender">
+                        <input type="radio" id="check-male" name="gender" value="Male" checked>
+                        <label for="check-male">Male</label>
+                    </div>
+                    <div class="gender">
+                        <input type="radio" id="check-female" name="gender" value="Female">
+                        <label for="check-female">Female</label>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="input-box">
+                <label>User Type</label>
+                <div class="column">
+                    <div class="select-box">
+                <select name="userType">
+                    <option value="" disabled selected>User Type</option>
+                    <option value="Lecturer">Lecturer</option>
+                    <option value="Student">Student</option>
+                    <option value="Admin">Admin</option>
+                </select>
+                <span class="error" name="userTypeError"></span>
+            </div>
+        </div>
+    
+            <div class="input-box">
+                <label>User Name</label>
+                <input type="text" placeholder="Username" name="username" required maxlength="30">
+                <span class="error" name="usernameError"></span>
+            </div>
+    
+            <div class="input-box">
+                <label>Password</label>
+                <input type="password" placeholder="Password" name="password" required maxlength="100">
+                <span class="error" name="passwordError"></span>
+            </div>
+    
+            <div class="input-box">
+                <label>Confirm Password</label>
+                <input type="password" placeholder="Confirm Password" name="confirmPassword" required maxlength="100">
+                <span class="error" name="confirmPasswordError"></span>
+            </div>
+    
+            <br><button type="submit" class="hero-btn1">Submit</button>
+        </form>
+    </section>
+    
+    <br><br>
+    <section id="userTable">
+        <main class="table">
+            <section class="tableheader">
+                <h1 style="color: #000;">Registered Users</h1>
+            </section>
+            <section class="tablebody">
+                <table>
+            <thead>
+                <tr>
+                    <th>User Name</th>
+                    <th>Student/Staff ID</th>
+                    <th>Email Address</th>
+                    <th>User Type</th>
+                </tr>
+            </thead>
+            <tbody id="userData"></tbody>
+        </table>
+        </section>
+        </main>
+    </section>
+    <br>
+    <section class="footer">
+        <h4 style="color: #fff;">About Us</h4>
+        <p style="color: #fff;">Cambridge University is a world-leading institution known for academic excellence, innovative research, and a rich history.<br>
+           It fosters intellectual growth and offers diverse programs that prepare students for global success.</p>
+
+           <div class="icons">
+            <i class="fa fa-facebook"></i>
+            <i class="fa fa-twitter"></i>
+            <i class="fa fa-instagram"></i>
+           </div>
+           <p style="color: #fff;">Copyright @ SBIT Very Strong Student YunZhong</p>
+    </section>
+
+    <script>
+        var navLinks = document.getElementById("navLinks");
+        function showMenu() {
+            navLinks.style.right = "0";
+        }
+    
+        function hidemenu() {
+            navLinks.style.right = "-200px";
+        }
+
+        let users = []; // Array to store user data
+
+    function validateUserForm() {
+        let isValid = true;
+
+        // Get input values and error spans
+        const username = document.getElementsByName("username")[0].value.trim();
+        const password = document.getElementsByName("password")[0].value.trim();
+        const confirmPassword = document.getElementsByName("confirmPassword")[0].value.trim();
+        const userType = document.getElementsByName("userType")[0].value;
+
+        const usernameError = document.getElementsByName("usernameError")[0];
+        const passwordError = document.getElementsByName("passwordError")[0];
+        const confirmPasswordError = document.getElementsByName("confirmPasswordError")[0];
+        const userTypeError = document.getElementsByName("userTypeError")[0];
+
+        // Validate Username uniqueness
+        if (users.some(user => user.username === username)) {
+            usernameError.textContent = "Username must be unique.";
+            isValid = false;
+        } else {
+            usernameError.textContent = "";
+        }
+
+        // Validate Password strength
+        if (!/^(?=.*[a-zA-Z])(?=.*\d)(?=.*[@$!%*?&#]).{8,}$/.test(password)) {
+            passwordError.textContent = "Password must be at least 8 characters, include a letter, a number, and a special character.";
+            isValid = false;
+        } else {
+            passwordError.textContent = "";
+        }
+
+        // Validate Confirm Password
+        if (password !== confirmPassword) {
+            confirmPasswordError.textContent = "Passwords do not match.";
+            isValid = false;
+        } else {
+            confirmPasswordError.textContent = "";
+        }
+
+        // Validate User Type selection
+        if (!userType) {
+            userTypeError.textContent = "Please select a user type.";
+            isValid = false;
+        } else {
+            userTypeError.textContent = "";
+        }
+
+        // If valid, add user data and update the table
+        if (isValid) {
+            addUser(username, userType);
+        }
+
+        return false; // Prevent form submission
+    }
+
+    function addUser(username, userType) {
+        const userId = document.getElementsByName("userId")[0].value.trim();
+        const emailAddress = document.getElementsByName("emailAddress")[0].value.trim();
+
+        const user = { username, userId, emailAddress, userType };
+        users.push(user);
+        updateUserTable();
+    }
+
+    function updateUserTable() {
+        const tableBody = document.getElementById("userData");
+        tableBody.innerHTML = "";
+
+        users.forEach(user => {
+            const row = document.createElement("tr");
+
+            // Create table cells with data-label for responsive design
+            Object.keys(user).forEach(key => {
+                const cell = document.createElement("td");
+                cell.textContent = user[key];
+                cell.setAttribute("data-label", formatLabel(key));
+                row.appendChild(cell);
+            });
+
+            tableBody.appendChild(row);
+        });
+    }
+
+    // Utility function to format data-labels
+    function formatLabel(key) {
+        const labels = {
+            username: "User Name",
+            userId: "Student/Staff ID",
+            emailAddress: "Email Address",
+            userType: "User Type"
+        };
+        return labels[key] || key;
+    }
+    </script>
+</body>
+</html>

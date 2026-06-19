@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Of Cambridge</title>
+    <link rel="stylesheet" href="style.css">    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body id="stbody">
+    <!--Home-->
+
+    <section class="headerresult">
+        <nav>
+            <a href="Home.html"><img src="cambridge_university2.svg"></a>
+            <div class="nav-links" id="navLinks">
+                <i class="fa fa-times" onclick="hidemenu()"></i>
+                <ul>
+                    <li><a href="Home.html">Home</a></li>
+                    <li><a href="Student Registration.html">Student Registration</a></li>
+                    <li><a href="Intake Registration.html">Intake Registration</a></li>
+                    <li><a href="User Registration.html">User Registration</a></li>
+                    <li><a href="Result.html">Results</a></li>
+                </ul>
+            </div>
+            <i class="fa fa-bars" onclick="showMenu()"></i>
+        </nav>
+
+        <div class="text-box">
+            <h1>University Of Cambridge</h1>
+            <p>Click the button below view our Students Result</p>
+               <a href="#tableee" class="hero-btn">View Student Result</a>
+        </div>
+    </section>
+    <br><br>
+
+    <section id="studentform" class="studentregistration">
+        <header>Student Results</header>
+        <form class="form" onsubmit="return validateStudentResultsForm()">
+            <div class="input-box">
+                <label>Student Name</label>
+                <input type="text" placeholder="Enter Student Name" name="studentName" required maxlength="50">
+                <span class="error" name="studentNameError"></span>
+            </div>
+    
+            <div class="input-box">
+                <label>Subject</label>
+                <input type="text" placeholder="Enter Subject" name="subject" required maxlength="50">
+                <span class="error" name="subjectError"></span>
+            </div>
+    
+            <div class="input-box">
+                <label>Score</label>
+                <input type="text" placeholder="Enter Score (0-100)" name="score" required maxlength="3"><br>
+                <span class="error" name="scoreError"></span>
+            </div>
+    
+            <br><button type="submit" class="hero-btn1">Submit</button>
+        </form>
+    </section>
+    <br><br>
+    <section id="resultsTable">
+        <main class="table">
+            <section class="tableheader">
+                <h1 style="color: #000;">Registered Intake</h1>
+            </section>
+            <section class="tablebody">
+                <table>
+            <thead>
+                <tr>
+                    <th>Student Name</th>
+                    <th>Subject</th>
+                    <th>Score</th>
+                    <th>Grade</th>
+                </tr>
+            </thead>
+            <tbody id="resultData"></tbody>
+        </table>
+        </section>
+        </main>
+    </section>
+
+    <br>
+    <section class="footer">
+        <h4 style="color: #fff;">About Us</h4>
+        <p style="color: #fff;">Cambridge University is a world-leading institution known for academic excellence, innovative research, and a rich history.<br>
+           It fosters intellectual growth and offers diverse programs that prepare students for global success.</p>
+
+           <div class="icons">
+            <i class="fa fa-facebook"></i>
+            <i class="fa fa-twitter"></i>
+            <i class="fa fa-instagram"></i>
+           </div>
+           <p style="color: #fff;">Copyright @ SBIT Very Strong Student YunZhong</p>
+    </section>
+
+    <script>
+        var navLinks = document.getElementById("navLinks");
+        function showMenu() {
+            navLinks.style.right = "0";
+        }
+    
+        function hidemenu() {
+            navLinks.style.right = "-200px";
+        }
+
+         // Array to store student results
+    const studentResults = [];
+
+    function validateStudentResultsForm() {
+    let isValid = true;
+
+    // Get inputs and errors using getElementsByName
+    const studentName = document.getElementsByName("studentName")[0].value.trim();
+    const subject = document.getElementsByName("subject")[0].value.trim();
+    const score = document.getElementsByName("score")[0].value.trim();
+
+    const studentNameError = document.getElementsByName("studentNameError")[0];
+    const subjectError = document.getElementsByName("subjectError")[0];
+    const scoreError = document.getElementsByName("scoreError")[0];
+
+    // Validate Student Name
+    if (!studentName) {
+        studentNameError.textContent = "Student name is required.";
+        isValid = false;
+    } else {
+        studentNameError.textContent = "";
+    }
+
+    // Validate Subject
+    if (!subject) {
+        subjectError.textContent = "Subject is required.";
+        isValid = false;
+    } else {
+        subjectError.textContent = "";
+    }
+
+    // Validate Score
+    const scoreValue = Number(score);
+    if (isNaN(scoreValue) || scoreValue < 0 || scoreValue > 100) {
+        scoreError.textContent = "Score must be a number between 0 and 100.";
+        isValid = false;
+    } else {
+        scoreError.textContent = "";
+    }
+
+    // If all validations pass, add result and update table
+    if (isValid) {
+        const grade = computeGrade(scoreValue);
+        addResult(studentName, subject, scoreValue, grade);
+    }
+
+    return false; // Prevent form submission for testing
+}
+
+    // Function to compute grade based on score
+    function computeGrade(score) {
+        if (score >= 90) return "A+";
+        if (score >= 85) return "A";
+        if (score >= 80) return "A-";
+        if (score >= 75) return "B+";
+        if (score >= 70) return "B";
+        if (score >= 65) return "B-";
+        if (score >= 60) return "C+";
+        if (score >= 55) return "C";
+        if (score >= 50) return "C-";
+        return "F";
+    }
+
+    // Function to add result to the array and update the table
+    function addResult(name, subject, score, grade) {
+        const result = { name, subject, score, grade };
+        studentResults.push(result);
+        updateResultsTable();
+    }
+
+    // Function to update the results table
+    function updateResultsTable() {
+        const tableBody = document.getElementById("resultData");
+        tableBody.innerHTML = "";
+
+        studentResults.forEach((result) => {
+            const row = document.createElement("tr");
+
+            // Create table cells with data-label for responsive design
+            Object.keys(result).forEach((key) => {
+                const cell = document.createElement("td");
+                cell.textContent = result[key];
+                cell.setAttribute("data-label", formatLabel(key));
+                row.appendChild(cell);
+            });
+
+            tableBody.appendChild(row);
+        });
+    }
+
+    // Utility function to format data-labels
+    function formatLabel(key) {
+        const labels = {
+            name: "Student Name",
+            subject: "Subject",
+            score: "Score",
+            grade: "Grade"
+        };
+        return labels[key] || key;
+    }
+    </script>
+
+</body>
+</html>
